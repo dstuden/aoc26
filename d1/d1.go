@@ -1,13 +1,14 @@
-package main
+package d1
 
 import (
 	"cmp"
-	"fmt"
+	_ "embed"
 	"slices"
 	"strconv"
-
-	util "github.com/dstuden/aoc"
 )
+
+//go:embed input.txt
+var Input string
 
 type entry struct {
 	id    int
@@ -22,12 +23,7 @@ func product(entries []entry) int {
 	return p
 }
 
-func main() {
-	lines, err := util.ReadInput("input.txt")
-	if err != nil {
-		panic(err)
-	}
-
+func sortedEntries(lines []string) []entry {
 	counts := make(map[int]int)
 	for _, line := range lines {
 		id, err := strconv.Atoi(line)
@@ -45,7 +41,14 @@ func main() {
 	slices.SortFunc(entries, func(a, b entry) int {
 		return cmp.Or(cmp.Compare(b.count, a.count), cmp.Compare(a.id, b.id))
 	})
+	return entries
+}
 
-	fmt.Println(product(entries[:3]))
-	fmt.Println(product(entries[len(entries)-3:]))
+func Part1(lines []string) any {
+	return product(sortedEntries(lines)[:3])
+}
+
+func Part2(lines []string) any {
+	entries := sortedEntries(lines)
+	return product(entries[len(entries)-3:])
 }

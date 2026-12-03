@@ -1,31 +1,26 @@
-package main
+package d2
 
 import (
-	"fmt"
+	_ "embed"
 	"strings"
-
-	util "github.com/dstuden/aoc"
 )
+
+//go:embed input.txt
+var Input string
 
 const SEQUENCE = "roygbv"
 const SEQUENCE_LENGTH = len(SEQUENCE)
 
-func main() {
-	lines, err := util.ReadInput("input.txt")
-	if err != nil {
-		panic(err)
+func Part1(lines []string) any {
+	dist := 0
+	for _, c := range []byte(lines[0]) {
+		dist += distanceToNext(dist, c)
 	}
+	return dist
+}
 
-	// p1
-	// dist := 0
-	// for _, c := range line {
-	// 	dist += distanceToNext(dist, c)
-	// }
-
-	// p2
-	dist := maxDistance(lines[0])
-
-	fmt.Println(dist)
+func Part2(lines []string) any {
+	return maxDistance(lines[0])
 }
 
 func checkpointIndex(symbol byte) int {
